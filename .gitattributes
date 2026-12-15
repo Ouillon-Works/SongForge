@@ -1,0 +1,6 @@
+*.wav binary
+*.mid binary
+*.pdf binary
+*.png binary
+*.webp binary
+*.songforge text eol=lf

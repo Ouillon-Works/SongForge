@@ -1,0 +1,47 @@
+{
+  "format": "songforge",
+  "version": 1,
+  "id": "demo1",
+  "title": "蓝色末班车",
+  "source": "最后一班电车上，车窗把整座城折进了我的口袋。",
+  "bpm": 94,
+  "pattern": "strum",
+  "genre": "pop",
+  "art": 1,
+  "lines": [
+    {
+      "text": "站台剩一把蓝伞",
+      "chord": "G",
+      "section": "主歌"
+    },
+    {
+      "text": "时钟走得特别慢",
+      "chord": "D"
+    },
+    {
+      "text": "车窗叠着两张脸",
+      "chord": "Em"
+    },
+    {
+      "text": "一张困一张想念",
+      "chord": "C"
+    },
+    {
+      "text": "慢一点再慢一点",
+      "chord": "Am",
+      "section": "副歌"
+    },
+    {
+      "text": "我还没有说再见",
+      "chord": "D"
+    },
+    {
+      "text": "让霓虹留在左肩",
+      "chord": "D7"
+    },
+    {
+      "text": "让清晨晚点出现",
+      "chord": "G"
+    }
+  ]
+}

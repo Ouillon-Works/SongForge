@@ -1,0 +1,47 @@
+{
+  "format": "songforge",
+  "version": 1,
+  "id": "demo2",
+  "title": "苔痕",
+  "source": "想起老房子的青石阶，雨停以后，燕子飞得很低。",
+  "bpm": 70,
+  "pattern": "bass",
+  "genre": "folk",
+  "art": 2,
+  "lines": [
+    {
+      "text": "雨滴顺着瓦檐走",
+      "chord": "Am",
+      "section": "主歌"
+    },
+    {
+      "text": "走过青苔的纹路",
+      "chord": "Em"
+    },
+    {
+      "text": "我在小院门口等",
+      "chord": "Fmaj7"
+    },
+    {
+      "text": "等一声木门轻扣",
+      "chord": "C"
+    },
+    {
+      "text": "燕子飞得那么低",
+      "chord": "Dm",
+      "section": "副歌"
+    },
+    {
+      "text": "掠过外婆的竹椅",
+      "chord": "Am"
+    },
+    {
+      "text": "那一夏的薄荷香",
+      "chord": "E"
+    },
+    {
+      "text": "还在旧衬衣里",
+      "chord": "Am"
+    }
+  ]
+}

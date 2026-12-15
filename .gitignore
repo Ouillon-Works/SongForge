@@ -1,0 +1,34 @@
+# 密钥与敏感配置
+.env
+*.key
+
+# 依赖与构建产物
+node_modules/
+target/
+dist/
+__pycache__/
+.venv/
+
+# 用户数据
+songs/
+out/
+*.log
+tools/
+src-tauri/target/
+src-tauri/gen/
+
+# Local packaging and build caches
+*.egg-info/
+.pytest_cache/
+engine/build/
+src-tauri/binaries/
+src-tauri/icons/android/
+src-tauri/icons/ios/
+.env.*
+!.env.example
+*.songforge
+
+# Only the three built-in example projects are public.
+!examples/mountain-letter/mountain-letter.songforge
+!examples/last-train/last-train.songforge
+!examples/moss/moss.songforge

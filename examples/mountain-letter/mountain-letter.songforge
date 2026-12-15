@@ -1,0 +1,81 @@
+{
+  "format": "songforge",
+  "version": 1,
+  "id": "demo0",
+  "title": "山风来信",
+  "source": "沿着湖岸走，傍晚最后一班渡船，捎来一封没有邮票的信。",
+  "bpm": 78,
+  "pattern": "pick",
+  "genre": "folk",
+  "art": 0,
+  "lines": [
+    {
+      "text": "晚风翻过了山岭",
+      "chord": "C",
+      "section": "主歌"
+    },
+    {
+      "text": "轻轻落在我掌心",
+      "chord": "G"
+    },
+    {
+      "text": "你说远方的风景",
+      "chord": "Am"
+    },
+    {
+      "text": "像一封未寄的信",
+      "chord": "Fmaj7"
+    },
+    {
+      "text": "我把想念写进风里",
+      "chord": "Fmaj7",
+      "section": "副歌"
+    },
+    {
+      "text": "寄给山那边的你",
+      "chord": "G"
+    },
+    {
+      "text": "等到月光照亮湖心",
+      "chord": "Am"
+    },
+    {
+      "text": "我们就慢慢靠近",
+      "chord": "C"
+    },
+    {
+      "text": "小船摇着旧光阴",
+      "chord": "C",
+      "section": "主歌"
+    },
+    {
+      "text": "芦苇低声说给我听",
+      "chord": "G"
+    },
+    {
+      "text": "岸上亮起一盏灯",
+      "chord": "Am"
+    },
+    {
+      "text": "像你从前的眼睛",
+      "chord": "Fmaj7"
+    },
+    {
+      "text": "我把想念写进风里",
+      "chord": "Fmaj7",
+      "section": "副歌"
+    },
+    {
+      "text": "寄给山那边的你",
+      "chord": "G"
+    },
+    {
+      "text": "等到月光照亮湖心",
+      "chord": "G7"
+    },
+    {
+      "text": "我们就慢慢靠近",
+      "chord": "C"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "songforge",
+  "private": true,
+  "scripts": {
+    "dev:engine": ".venv\\Scripts\\python.exe -m uvicorn songforge_engine.server:app --app-dir engine --host 127.0.0.1 --port 8765",
+    "dev:web": "npm --prefix frontend run dev",
+    "app:dev": "frontend\\node_modules\\.bin\\tauri.cmd dev",
+    "app:build": "frontend\\node_modules\\.bin\\tauri.cmd build --bundles nsis"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.5"
+  }
+}
