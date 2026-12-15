@@ -135,6 +135,14 @@ npm --prefix frontend run build
 
 Playback uses synthesized plucked strings and a monophonic guide tone. **There is no AI singing voice in this build.** Note-by-note editing, full solo fingerstyle arranging, vocal synthesis, pitch scoring, PDF and MP3 export are not implemented. Future work will explore note editing and lyric alignment before evaluating optional open-source and commercial singing engines. Other operating systems are unverified.
 
+## Share SongForge
+
+Scan to open SongForge on GitHub, listen to the demos, view the TAB or download the Windows app.
+
+<a href="https://github.com/Ouillon-Works/SongForge"><img src="docs/images/songforge-qr.png" alt="QR code for SongForge on GitHub" width="200" height="200"></a>
+
+[QR code (PNG)](docs/images/songforge-qr.png) · [Vector QR code (SVG)](docs/images/songforge-qr.svg) · [Share poster (PNG)](docs/images/songforge-share.png)
+
 ## License
 
 SongForge’s original code, documentation, illustrations and example songs are licensed under [Apache 2.0](LICENSE). Third-party components retain their own licenses; see [third-party notices](THIRD_PARTY_NOTICES.md). Using SongForge does not put your writing or your songs under the repository’s license.

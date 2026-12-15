@@ -131,6 +131,14 @@ npm --prefix frontend run build
 
 当前试听是合成拨弦和单音旋律提示，**没有 AI 演唱**。自由编辑单个音符、完整独奏指弹、歌声合成、跟唱评分、PDF 与 MP3 导出都尚未实现。后续优先探索逐音修订与歌词对齐，再评估可选的开源和商业歌声音源。其他平台尚未验证。
 
+## 分享 SongForge
+
+扫码打开 SongForge 的 GitHub 主页，试听示例、查看吉他谱或下载 Windows 版。
+
+<a href="https://github.com/Ouillon-Works/SongForge"><img src="docs/images/songforge-qr.png" alt="SongForge 项目主页二维码" width="200" height="200"></a>
+
+[高清二维码 (PNG)](docs/images/songforge-qr.png) · [矢量二维码 (SVG)](docs/images/songforge-qr.svg) · [分享海报 (PNG)](docs/images/songforge-share.png)
+
 ## 许可
 
 SongForge 的原创代码、文档、插画和随附示例作品采用 [Apache License 2.0](LICENSE)。第三方组件沿用各自的许可证，详见[第三方声明](THIRD_PARTY_NOTICES.md)。你导入的文字和自己创作的歌曲不会因为使用 SongForge 就自动采用本仓库的许可证。
