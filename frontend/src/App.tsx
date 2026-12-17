@@ -41,6 +41,28 @@ import { useTransport } from "./useTransport";
 import { Score, Chord } from "./Score";
 import { Inspector, Dock } from "./Controls";
 import "./App.css";
+import { Welcome } from "./Welcome";
+
+const welcomeMark = "songforge.welcome.v1";
+function needsWelcome() {
+  if (window.__TAURI__) return false;
+  if (location.hash === "#welcome") return true;
+  try {
+    return !localStorage.getItem(welcomeMark);
+  } catch {
+    return true;
+  }
+}
+function finishWelcome() {
+  try {
+    localStorage.setItem(welcomeMark, "done");
+  } catch {
+    /* Storage is optional. */
+  }
+  if (location.hash === "#welcome")
+    history.replaceState(null, "", location.pathname + location.search);
+}
+
 const store = "songforge.studio.v1";
 function restore() {
   try {
@@ -78,6 +100,7 @@ type Modal =
   | "删除作品";
 export default function App() {
   const [initial] = useState(restore);
+  const [welcoming, setWelcoming] = useState(needsWelcome);
   const [songs, setSongs] = useState<Project[]>(initial.songs),
     [active, setActive] = useState<string>(initial.active);
   const p = songs.find((item) => item.id === active) ?? songs[0];
@@ -104,7 +127,7 @@ export default function App() {
     dialog = useRef<HTMLDialogElement>(null);
   const t = useTransport(p);
   useEffect(() => {
-    if (initial.failed) return;
+    if (initial.failed || welcoming) return;
     try {
       localStorage.setItem(
         store,
@@ -114,7 +137,7 @@ export default function App() {
     } catch {
       setSaved(false);
     }
-  }, [songs, active, light, initial.failed]);
+  }, [songs, active, light, initial.failed, welcoming]);
   useEffect(() => {
     if (modal && !dialog.current?.open) dialog.current?.showModal();
   }, [modal]);
@@ -133,6 +156,20 @@ export default function App() {
       setSource(p.source);
     }
   }
+  function showWelcome() {
+    t.pause();
+    open("");
+    setRail(false);
+    setWelcoming(true);
+  }
+  useEffect(() => {
+    function followWelcomeLink() {
+      if (!window.__TAURI__ && !busy && !modal && location.hash === "#welcome")
+        showWelcome();
+    }
+    window.addEventListener("hashchange", followWelcomeLink);
+    return () => window.removeEventListener("hashchange", followWelcomeLink);
+  });
   function go(id: string) {
     t.reset();
     setPrevious([]);
@@ -177,6 +214,7 @@ export default function App() {
   useEffect(() => {
     function keyboard(e: KeyboardEvent) {
       if (
+        welcoming ||
         modal ||
         e.isComposing ||
         (e.target as Element)?.matches("input,textarea,select")
@@ -230,6 +268,7 @@ export default function App() {
     }
   }
   const isDesktop = !!window.__TAURI__;
+  const web = !isDesktop && !import.meta.env.DEV;
   const name = p.title || "未命名";
   const toggleMode = (on: boolean) => {
     setPractice(on);
@@ -244,6 +283,16 @@ export default function App() {
       t.setSpeed(1);
     }
   };
+  if (welcoming)
+    return (
+      <Welcome
+        onFinish={(song) => {
+          finishWelcome();
+          setWelcoming(false);
+          if (song) add(song);
+        }}
+      />
+    );
   return (
     <div
       className={
@@ -265,7 +314,7 @@ export default function App() {
       )}
       <nav>
         <div className="brand">
-          <img src="/brand.png" alt="" />
+          <img src={`${import.meta.env.BASE_URL}brand.png`} alt="" />
           SongForge
         </div>
         <button className="primary new" onClick={() => open("新建作品")}>
@@ -302,7 +351,10 @@ export default function App() {
               onClick={() => go(item.id)}
               className={item.id === p.id ? "chosen" : ""}
             >
-              <img src={`/cover${item.art}.webp`} alt="" />
+              <img
+                src={`${import.meta.env.BASE_URL}cover${item.art}.webp`}
+                alt=""
+              />
               <span>{item.title || "未命名"}</span>
               {item.id === p.id && <AudioLines />}
             </button>
@@ -321,15 +373,27 @@ export default function App() {
         >
           <PanelLeft />
         </button>
-        <span>{practice ? "练习室" : "创作室"}</span>
+        <span className="modeName">{practice ? "练习室" : "创作室"}</span>
+        <strong className="compactBrand">SongForge</strong>
         <ChevronRight />
         <b>{name}</b>
         <span className="spacer" />
         <span className={"storage " + (!saved ? "warn" : "")}>
           <HardDrive />
-          {saved ? "已保存到本地" : "未保存，请导出备份"}
+          {saved
+            ? web
+              ? "已保存到浏览器"
+              : "已保存到本地"
+            : "未保存，请导出备份"}
         </span>
         <i />
+        <button
+          className="smallNav quickNew"
+          title="新建作品"
+          onClick={() => open("新建作品")}
+        >
+          <Plus />
+        </button>
         <button
           aria-label="撤销"
           disabled={!previous.length}
@@ -360,7 +424,7 @@ export default function App() {
         <div
           className="art"
           style={{
-            backgroundImage: `linear-gradient(90deg,rgba(16,21,24,.65),transparent 75%),url(/landscape${p.art}.webp)`,
+            backgroundImage: `linear-gradient(90deg,rgba(16,21,24,.65),transparent 75%),url(${import.meta.env.BASE_URL}landscape${p.art}.webp)`,
           }}
         >
           <div className="eyebrow">
@@ -444,25 +508,31 @@ export default function App() {
                 支持 TXT、Markdown、SongForge 工程和旧版 JSON · {text.length}
                 /2000
               </small>
-              <div className="label">创作方式</div>
-              <div className="segment">
-                <button
-                  disabled={busy}
-                  className={!cloud ? "on" : ""}
-                  onClick={() => setCloud(false)}
-                >
-                  <NotebookPen />
-                  保留原词
-                </button>
-                <button
-                  disabled={busy || (!isDesktop && !import.meta.env.DEV)}
-                  className={cloud ? "on" : ""}
-                  onClick={() => setCloud(true)}
-                >
-                  <Sparkles />
-                  DeepSeek 写词
-                </button>
-              </div>
+              {web ? (
+                <div className="label">选择伴奏</div>
+              ) : (
+                <>
+                  <div className="label">创作方式</div>
+                  <div className="segment">
+                    <button
+                      disabled={busy}
+                      className={!cloud ? "on" : ""}
+                      onClick={() => setCloud(false)}
+                    >
+                      <NotebookPen />
+                      保留原词
+                    </button>
+                    <button
+                      disabled={busy}
+                      className={cloud ? "on" : ""}
+                      onClick={() => setCloud(true)}
+                    >
+                      <Sparkles />
+                      DeepSeek 写词
+                    </button>
+                  </div>
+                </>
+              )}
               {cloud ? (
                 <>
                   <p>
@@ -485,8 +555,10 @@ export default function App() {
               ) : (
                 <>
                   <p>
-                    本地按标点分句，每小节最多 8
-                    个字符，自动配和弦与旋律。原文保留在灵感库。
+                    本地按标点分句，每小节最多 8 个字符，自动配和弦与旋律。
+                    {web
+                      ? "原文和作品仅保存在当前浏览器，请及时导出备份。"
+                      : "原文保留在灵感库。"}
                   </p>
                   <div className="segment">
                     <button
@@ -576,7 +648,10 @@ export default function App() {
                     onClick={() => setArt(i)}
                     className={art === i ? "on" : ""}
                   >
-                    <img alt="" src={`/landscape${i}.webp`} />
+                    <img
+                      alt=""
+                      src={`${import.meta.env.BASE_URL}landscape${i}.webp`}
+                    />
                   </button>
                 ))}
               </div>
@@ -613,8 +688,8 @@ export default function App() {
             <>
               <p>
                 从这台设备的作品列表移除《{name}
-                》？无法撤销。已导出的文件和云端写词时保存在本机的原始 JSON
-                不会删除。
+                》？无法撤销。已导出的文件
+                {isDesktop && "和云端写词时保存在本机的原始 JSON"}不会删除。
               </p>
               <button
                 className="primary wide"
@@ -653,6 +728,13 @@ export default function App() {
           )}
           {modal === "工作台设置" && (
             <>
+              {!isDesktop && (
+                <button className="option" onClick={showWelcome}>
+                  <Lightbulb />
+                  我们的理念与使用引导
+                  <ChevronRight />
+                </button>
+              )}
               <div className="label">外观</div>
               <div className="segment">
                 <button
@@ -718,13 +800,19 @@ export default function App() {
                   </div>
                 </>
               ) : (
-                <p>个人密钥仅在桌面版填写。网页版可离线编配、练习和导出。</p>
+                <p>
+                  DeepSeek
+                  写词仅在桌面版提供。网页版可直接编配、练习和导出，无需密钥。
+                </p>
               )}
               <hr />
               <p>
-                SongForge 0.2 · Windows 预览版
+                SongForge 0.2 · {isDesktop ? "Windows 预览版" : "网页版"}
                 <br />
-                作品保存在本地，请定期导出工程备份。试听使用合成吉他与导唱旋律，不含合成人声。
+                {isDesktop
+                  ? "作品保存在本地，请定期导出工程备份。"
+                  : "作品只保存在当前浏览器。清除网站数据或换设备前，请导出 SongForge 工程。"}
+                试听使用合成吉他与导唱旋律，不含合成人声。
               </p>
             </>
           )}

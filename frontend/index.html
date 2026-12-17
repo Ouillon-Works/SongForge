@@ -4,10 +4,30 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/brand.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="用 SongForge 写下歌词，生成吉他弹唱谱、六线谱和旋律简谱，听伴奏，慢速跟练，导出工程或 MIDI。无需注册。"
+    />
     <title>SongForge 原创音乐工作台</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div
+        style="
+          background: #121f24;
+          color: #ffdbac;
+          height: 100dvh;
+          display: grid;
+          place-content: center;
+          text-align: center;
+          font: 16px/2 system-ui;
+        "
+      >
+        <strong style="font-size: 26px">SongForge</strong>
+        <div role="status">正在打开音乐工作台…</div>
+        <noscript>请在浏览器中启用 JavaScript。</noscript>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

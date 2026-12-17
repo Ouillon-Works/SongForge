@@ -1,7 +1,10 @@
 import { it, expect, beforeEach } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import App from "./App";
-beforeEach(() => localStorage.clear());
+beforeEach(() => {
+  localStorage.clear();
+  localStorage.setItem("songforge.welcome.v1", "done");
+});
 it("opens a real example, edits a measure, shows the matching TAB, saves and restores", () => {
   const { unmount } = render(<App />);
   expect(screen.getByRole("heading", { name: "山风来信" })).toBeInTheDocument();

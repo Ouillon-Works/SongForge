@@ -1,0 +1,457 @@
+.welcome {
+  --accent: #ffc180;
+  --fg: #fff6e9;
+  --sub: #c2cac8;
+  --bg: #142126;
+  --line: #ffffff26;
+  --dim: #899697;
+  background: #111e23;
+  color: var(--fg);
+  color-scheme: dark;
+  height: 100dvh;
+  overflow: auto;
+  position: relative;
+  isolation: isolate;
+  font-family: "Segoe UI", "Microsoft YaHei UI", sans-serif;
+}
+.welcome::before,
+.welcome::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.welcome::before {
+  background: url("/welcome.webp") 63% 50% / cover no-repeat;
+}
+.welcome::after {
+  background:
+    linear-gradient(90deg, #0d1a20f7 0%, #0d1a20c4 30%, #0d1a2012 73%),
+    linear-gradient(0deg, #0b161cf5, #0c191e22 43%, #101b2220 80%, #0d1a2070);
+}
+.welcomePage {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  max-width: 1650px;
+  margin: auto;
+  padding: clamp(22px, 4.5vh, 58px) 7vw 0;
+}
+.welcomeHead,
+.welcomeFoot,
+.listenStrip,
+.sampleTop,
+.lessonSteps,
+.welcomeActions,
+.wordmark,
+.listenDemo,
+.overline,
+.wave {
+  display: flex;
+  align-items: center;
+}
+.welcomeHead,
+.welcomeFoot,
+.sampleTop,
+.lesson .welcomeActions {
+  justify-content: space-between;
+}
+.wordmark {
+  gap: 11px;
+  font-size: 24px;
+  letter-spacing: -1px;
+  font-weight: 700;
+}
+.wordmark img {
+  width: 42px;
+  border-radius: 13px;
+}
+.skipTour {
+  min-height: 40px;
+  padding: 0 17px;
+  border-radius: 24px;
+  background: #12202773;
+  border: 1px solid #ffffff52;
+  font-size: 14px;
+}
+.skipTour svg,
+.quickWrite svg,
+.backStep svg {
+  width: 16px;
+}
+.welcomeBody {
+  margin: auto 0;
+  max-width: 560px;
+  padding: 60px 0;
+}
+.overline {
+  color: var(--accent);
+  font-size: 14px;
+  letter-spacing: 2px;
+  font-weight: 500;
+  gap: 16px;
+}
+.overline span {
+  width: 38px;
+  border-bottom: 1px solid;
+  opacity: 0.7;
+}
+.welcome h1 {
+  font:
+    700 clamp(44px, 5.1vw, 84px)/1.32 "STSong",
+    "SimSun",
+    serif;
+  margin: 22px 0 23px;
+  overflow: visible;
+  letter-spacing: 2px;
+  outline: none;
+}
+.welcome h1 em {
+  color: #ffcb93;
+  font-style: normal;
+}
+.welcome p {
+  color: #e2e5df;
+  line-height: 2;
+  font-size: clamp(16px, 1.16vw, 19px);
+  max-width: 30em;
+  letter-spacing: 0.45px;
+}
+.welcomeActions {
+  gap: 34px;
+  margin-top: 38px;
+}
+.welcomeActions button {
+  min-height: 48px;
+  font-size: 15px;
+  gap: 10px;
+}
+.welcome .startTour {
+  background: #ffc083;
+  color: #241a13;
+  font-weight: 600;
+  border-radius: 9px;
+  padding: 0 24px;
+  min-height: 52px;
+  gap: 21px;
+}
+.welcome .startTour:hover:not(:disabled) {
+  color: #281906;
+  background: #ffd09c;
+}
+.welcomeFoot {
+  border-top: 1px solid var(--line);
+  padding: 22px 0 28px;
+}
+.welcomeFoot > span {
+  font-size: 11px;
+  color: #c1cac9;
+  letter-spacing: 2px;
+}
+.listenStrip {
+  gap: 14px;
+}
+.listenDemo {
+  font-size: 14px;
+  gap: 12px;
+}
+.listenDemo > span {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #ffce9d88;
+  border-radius: 50%;
+  color: #ffce9d;
+}
+.listenDemo svg {
+  width: 15px;
+}
+.wave {
+  height: 36px;
+  gap: 3px;
+}
+.wave i {
+  width: 2px;
+  background: var(--accent);
+  border-radius: 4px;
+}
+.lesson::after {
+  background:
+    linear-gradient(90deg, #101e24fc 10%, #101e24de 38%, #101e2411 94%),
+    linear-gradient(0deg, #0d181ec7, transparent 80%, #081a2040);
+}
+.lesson .welcomeBody {
+  max-width: 500px;
+  padding: 42px 0 60px;
+}
+.lessonSteps {
+  gap: 26px;
+}
+.lessonSteps button {
+  gap: 8px;
+  font-size: 14px;
+  color: #c3ccca;
+  min-height: 40px;
+}
+.lessonSteps button[aria-current],
+.sampleLine[aria-pressed="true"] {
+  color: var(--accent);
+}
+.lessonSteps button span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  font-size: 12px;
+}
+.lessonSteps button[aria-current] span {
+  color: #142126;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.lessonSteps svg {
+  width: 14px;
+}
+.lesson h1 {
+  font-size: clamp(32px, 3.4vw, 50px);
+  margin: 20px 0 12px;
+}
+.lesson p {
+  font-size: 16px;
+  line-height: 1.85;
+}
+.sampleBox {
+  background: #142126f2;
+  border: 1px solid #ffffff30;
+  border-radius: 16px;
+  padding: 18px 22px;
+  margin-top: 22px;
+}
+.sampleTop {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 8px;
+}
+.sampleLine {
+  width: 100%;
+  justify-content: flex-start;
+  font-size: 16px;
+  letter-spacing: 1px;
+  min-height: 43px;
+  border-radius: 6px;
+  padding: 0 14px;
+}
+.sampleLine b {
+  text-align: left;
+  width: 64px;
+  letter-spacing: 0;
+}
+.sampleLine span {
+  margin-left: auto;
+  font: 12px monospace;
+  color: var(--sub);
+}
+.sampleLine[aria-pressed="true"] {
+  background: #ffc89115;
+}
+.sampleTab,
+.fingerLine {
+  padding-left: 16px;
+}
+.sampleTab .tab > div {
+  height: 20px;
+  line-height: 20px;
+}
+.sampleTab .lit b {
+  border-radius: 4px;
+  background: var(--accent);
+  color: #141e23;
+}
+.fingerLine {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  text-align: center;
+  color: var(--accent);
+  margin-bottom: 12px;
+  font:
+    15px Georgia,
+    serif;
+}
+.lesson .welcomeActions {
+  margin-top: 24px;
+}
+.styleChoice {
+  display: flex;
+  gap: 10px;
+  margin: 10px 0 16px;
+}
+.styleChoice button {
+  flex: 1;
+  border: 1px solid var(--line);
+  min-height: 44px;
+  border-radius: 8px;
+}
+.styleChoice button[aria-pressed="true"] {
+  border-color: #ffc08399;
+  color: var(--accent);
+  background: #ffc08312;
+}
+.sampleBox textarea {
+  font-size: 16px;
+  background: #0f1a1f;
+  line-height: 1.8;
+}
+.welcome p[role="alert"] {
+  color: #ffd3a7;
+  font-size: 14px;
+}
+@media (max-width: 1000px) {
+  .welcome::before {
+    background-position: 66% center;
+  }
+  .welcome::after {
+    background:
+      linear-gradient(90deg, #101c22f2, #101c2240),
+      linear-gradient(0deg, #101c22ed, transparent 80%);
+  }
+  .welcomeBody {
+    max-width: 470px;
+  }
+}
+@media (max-width: 700px), (max-aspect-ratio: 4/5) {
+  .welcomePage {
+    padding: 20px 6vw 0;
+  }
+  .welcome::before {
+    background-size: auto 60%;
+    background-position: 68% top;
+  }
+  .welcome::after {
+    background: linear-gradient(
+      0deg,
+      #111e23 40%,
+      #111e23de 52%,
+      #111e2300 75%,
+      #101b2244
+    );
+  }
+  .wordmark {
+    font-size: 19px;
+    gap: 7px;
+  }
+  .wordmark img {
+    width: 34px;
+    border-radius: 10px;
+  }
+  .welcome .skipTour {
+    padding: 0 12px;
+    font-size: 12px;
+    min-height: 35px;
+    gap: 5px;
+  }
+  .intro .welcomeBody {
+    margin: auto auto 0;
+    max-width: 510px;
+    padding: clamp(136px, 27dvh, 360px) 0 26px;
+  }
+  .intro h1 {
+    font-size: clamp(32px, 9.2vw, 56px);
+    margin: 13px 0 17px;
+  }
+  .overline {
+    font-size: 12px;
+    gap: 13px;
+    letter-spacing: 1.6px;
+  }
+  .welcome p {
+    font-size: 15px;
+    line-height: 1.85;
+  }
+  .welcomeActions {
+    margin-top: 22px;
+    gap: 20px;
+  }
+  .welcomeActions button {
+    font-size: 14px;
+  }
+  .welcome .startTour {
+    padding: 0 17px;
+    min-height: 47px;
+    gap: 10px;
+  }
+  .welcomeFoot {
+    padding: 16px 0 max(20px, env(safe-area-inset-bottom));
+  }
+  .listenStrip {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .welcomeFoot > span {
+    display: none;
+  }
+  .wave {
+    gap: 2px;
+  }
+  .lesson::after {
+    background: linear-gradient(#0e171d66, #111e23e6 22%, #111e23 60%);
+  }
+  .lesson .welcomeBody {
+    padding: 32px 0;
+    margin: auto;
+    width: 100%;
+  }
+  .lessonSteps {
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .lessonSteps button {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .lesson h1 {
+    font-size: clamp(24px, 7.4vw, 40px);
+    letter-spacing: 0.8px;
+  }
+  .sampleBox {
+    padding: 14px;
+  }
+  .sampleLine {
+    font-size: 15px;
+    padding: 0 6px;
+  }
+  .sampleLine b {
+    width: 46px;
+  }
+  .sampleTop .listenDemo {
+    gap: 7px;
+  }
+  .sampleTop small {
+    font-size: 11px;
+  }
+  .sampleBox small {
+    line-height: 1.5;
+  }
+  .listenDemo > span {
+    width: 34px;
+    height: 34px;
+  }
+}
+@media (max-width: 370px) {
+  .welcome .startTour {
+    padding: 0 12px;
+    gap: 5px;
+  }
+  .wave i:nth-child(n + 24) {
+    display: none;
+  }
+  .welcomeActions {
+    gap: 10px;
+  }
+  .sampleLine {
+    font-size: 13px;
+  }
+}

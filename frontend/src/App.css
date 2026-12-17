@@ -924,3 +924,189 @@ dialog p {
     margin: 14px 0 8px;
   }
 }
+.compactBrand {
+  display: none;
+}
+@media (max-width: 680px) {
+  .studio {
+    grid-template-rows: 54px minmax(0, 1fr) calc(
+        90px + env(safe-area-inset-bottom)
+      );
+  }
+  header {
+    gap: 5px;
+    padding: 0 10px;
+  }
+  header > svg,
+  header b,
+  header i,
+  .modeName,
+  .now {
+    display: none;
+  }
+  .compactBrand {
+    display: block;
+    font-size: 16px;
+    letter-spacing: -0.5px;
+    color: var(--fg);
+  }
+  .quickNew {
+    color: var(--accent);
+  }
+  .export {
+    margin: 0;
+    padding: 6px 9px;
+    gap: 5px;
+  }
+  main {
+    padding: 14px 14px 30px;
+  }
+  .art {
+    height: 142px;
+    gap: 7px;
+  }
+  .meta {
+    gap: 6px;
+    font-size: 12px;
+  }
+  .tabs {
+    height: 55px;
+    top: -14px;
+    gap: 16px;
+  }
+  .tabs button {
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .tabs small {
+    white-space: nowrap;
+  }
+  .measure {
+    padding: 5px 2px;
+    gap: 4px;
+  }
+  .barid {
+    min-width: 25px;
+  }
+  .chord {
+    width: 63px;
+    font-size: 14px;
+    gap: 1px;
+  }
+  .words input {
+    font-size: 16px;
+    letter-spacing: 0;
+  }
+  .rowActions {
+    opacity: 1;
+    gap: 0;
+    color: var(--sub);
+  }
+  .rowActions button {
+    width: 28px;
+    height: 36px;
+  }
+  .view1 .measure,
+  .view2 .measure {
+    display: grid;
+    grid-template-columns: 30px auto 1fr;
+  }
+  .view1 .words,
+  .view2 .words {
+    grid-row: 2;
+    grid-column: 1/-1;
+    padding: 0 10px 0 21px;
+  }
+  .view1 .rowActions,
+  .view2 .rowActions {
+    justify-self: end;
+  }
+  .tab {
+    margin-top: 0;
+  }
+  footer {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 0 12px env(safe-area-inset-bottom);
+    gap: 14px;
+  }
+  .controls {
+    justify-content: space-evenly;
+    gap: 4px;
+  }
+  .controls button {
+    padding: 8px;
+  }
+  .scrub {
+    gap: 9px;
+  }
+  .mixer {
+    gap: 6px;
+  }
+  .mixer button {
+    padding: 7px 10px;
+  }
+  .showDrawer .inspector {
+    width: min(310px, 90vw);
+  }
+  dialog {
+    padding: 17px;
+  }
+  .picker {
+    grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+  }
+  .file {
+    flex-shrink: 0;
+  }
+  dialog input,
+  dialog textarea {
+    font-size: 16px;
+  }
+}
+@media (max-width: 440px) {
+  .tabs small,
+  .tabs .spacer {
+    display: none;
+  }
+  .tabs {
+    justify-content: space-between;
+    gap: 0;
+  }
+  .storage:not(.warn) {
+    display: none;
+  }
+  .storage.warn {
+    position: fixed;
+    bottom: 94px;
+    left: 8px;
+    background: var(--raised);
+    padding: 6px;
+    font-size: 12px;
+    z-index: 4;
+  }
+  .storage.warn svg {
+    color: var(--accent);
+  }
+}
+@media (max-width: 370px) {
+  .export {
+    font-size: 0;
+    gap: 0;
+    padding: 6px;
+  }
+  header {
+    gap: 2px;
+    padding: 0 6px;
+  }
+  .rowActions button {
+    width: 23px;
+  }
+  .chord {
+    width: 55px;
+  }
+  .chord svg {
+    display: none;
+  }
+  .meta {
+    gap: 4px;
+  }
+}

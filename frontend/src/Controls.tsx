@@ -228,7 +228,7 @@ export function Dock({ p, t }: Props) {
   return (
     <footer>
       <div className="now">
-        <img src={`/cover${p.art}.webp`} alt="" />
+        <img src={`${import.meta.env.BASE_URL}cover${p.art}.webp`} alt="" />
         <div>
           <b>{p.title || "未命名"}</b>
           <small>
