@@ -42,6 +42,7 @@ import { Score, Chord } from "./Score";
 import { Inspector, Dock } from "./Controls";
 import "./App.css";
 import { Welcome } from "./Welcome";
+import { offlineWorker } from "./offline";
 
 const welcomeMark = "songforge.welcome.v1";
 function needsWelcome() {
@@ -98,6 +99,34 @@ type Modal =
   | "编辑作品"
   | "更换和弦"
   | "删除作品";
+function controlsStudio() {
+  return (
+    offlineWorker()?.controller?.scriptURL ===
+    new URL(`${import.meta.env.BASE_URL}sw.js`, location.href).href
+  );
+}
+
+function OfflineStatus() {
+  const sw = offlineWorker();
+  const [ready, setReady] = useState(controlsStudio);
+  useEffect(() => {
+    if (!sw) return;
+    const update = () => setReady(controlsStudio());
+    sw.addEventListener("controllerchange", update);
+    update();
+    return () => sw.removeEventListener("controllerchange", update);
+  }, [sw]);
+  return (
+    <p role="status">
+      {ready
+        ? "已可离线使用。断网后，用这个浏览器打开原网址即可继续创作。"
+        : sw
+          ? "离线缓存尚未就绪，请保持联网。"
+          : "当前浏览器不支持离线缓存，请联网使用。"}
+    </p>
+  );
+}
+
 export default function App() {
   const [initial] = useState(restore);
   const [welcoming, setWelcoming] = useState(needsWelcome);
@@ -269,6 +298,7 @@ export default function App() {
   }
   const isDesktop = !!window.__TAURI__;
   const web = !isDesktop && !import.meta.env.DEV;
+  const artwork = isDesktop ? "landscape" : "banner";
   const name = p.title || "未命名";
   const toggleMode = (on: boolean) => {
     setPractice(on);
@@ -314,7 +344,11 @@ export default function App() {
       )}
       <nav>
         <div className="brand">
-          <img src={`${import.meta.env.BASE_URL}brand.png`} alt="" />
+          <img
+            loading="lazy"
+            src={`${import.meta.env.BASE_URL}brand.png`}
+            alt=""
+          />
           SongForge
         </div>
         <button className="primary new" onClick={() => open("新建作品")}>
@@ -352,6 +386,7 @@ export default function App() {
               className={item.id === p.id ? "chosen" : ""}
             >
               <img
+                loading="lazy"
                 src={`${import.meta.env.BASE_URL}cover${item.art}.webp`}
                 alt=""
               />
@@ -424,7 +459,7 @@ export default function App() {
         <div
           className="art"
           style={{
-            backgroundImage: `linear-gradient(90deg,rgba(16,21,24,.65),transparent 75%),url(${import.meta.env.BASE_URL}landscape${p.art}.webp)`,
+            backgroundImage: `linear-gradient(90deg,rgba(16,21,24,.65),transparent 75%),url(${import.meta.env.BASE_URL}${artwork}${p.art}.webp)`,
           }}
         >
           <div className="eyebrow">
@@ -650,7 +685,7 @@ export default function App() {
                   >
                     <img
                       alt=""
-                      src={`${import.meta.env.BASE_URL}landscape${i}.webp`}
+                      src={`${import.meta.env.BASE_URL}${artwork}${i}.webp`}
                     />
                   </button>
                 ))}
@@ -734,6 +769,9 @@ export default function App() {
                   我们的理念与使用引导
                   <ChevronRight />
                 </button>
+              )}
+              {import.meta.env.MODE === "web" && !isDesktop && (
+                <OfflineStatus />
               )}
               <div className="label">外观</div>
               <div className="segment">

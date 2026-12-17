@@ -8,6 +8,13 @@
       name="description"
       content="用 SongForge 写下歌词，生成吉他弹唱谱、六线谱和旋律简谱，听伴奏，慢速跟练，导出工程或 MIDI。无需注册。"
     />
+    <meta name="theme-color" content="#121f24" />
+    <style>
+      body {
+        margin: 0;
+        background: #121f24;
+      }
+    </style>
     <title>SongForge 原创音乐工作台</title>
   </head>
   <body>
@@ -16,6 +23,7 @@
         style="
           background: #121f24;
           color: #ffdbac;
+          height: 100vh;
           height: 100dvh;
           display: grid;
           place-content: center;
@@ -25,9 +33,19 @@
       >
         <strong style="font-size: 26px">SongForge</strong>
         <div role="status">正在打开音乐工作台…</div>
+        <div hidden id="retry">
+          加载时间较长，请检查网络后重试。
+          <a href="" style="color: inherit">重新加载</a>
+        </div>
         <noscript>请在浏览器中启用 JavaScript。</noscript>
       </div>
     </div>
+    <script>
+      setTimeout(function () {
+        var retry = document.getElementById("retry");
+        if (retry) retry.hidden = false;
+      }, 8000);
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

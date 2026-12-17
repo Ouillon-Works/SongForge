@@ -35,6 +35,8 @@ export function useTransport(p: Project) {
         : Math.floor(position.current * 2) / 2;
     const player = new Player();
     let live = true;
+    let lastPaint = -Infinity;
+    let lastSlot = -1;
     void player
       .start(bars, {
         bpm,
@@ -43,8 +45,16 @@ export function useTransport(p: Project) {
         loop,
         ...tracks,
         onProgress: (v) => {
+          // Keep precise audio timing; repaint the full score only at note
+          // boundaries or when the transport display needs a refresh.
           position.current = v;
-          setBeat(v);
+          const now = performance.now();
+          const slot = Math.floor(v * 2);
+          if (slot !== lastSlot || now - lastPaint >= 90) {
+            lastPaint = now;
+            lastSlot = slot;
+            setBeat(v);
+          }
         },
         onEnd: () => {
           setPlaying(false);
